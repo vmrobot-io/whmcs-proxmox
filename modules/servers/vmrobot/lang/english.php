@@ -1,7 +1,7 @@
 <?php
-/**
- * VMRobot WHMCS Provisioning Module Language File - English
- */
+
+
+
 
 $_LANG['vmr_welcome']                  = 'Welcome';
 $_LANG['vmr_rdns_disabled'] = 'Reverse DNS is disabled on this connection.';
@@ -152,7 +152,7 @@ $_LANG['vmr_msg_schedule_run']         = 'Backup schedule executed successfully.
 $_LANG['vmr_msg_target_refreshed']     = 'Backup storage target refreshed successfully.';
 $_LANG['vmr_csrf_error']               = 'Security token verification failed (CSRF). Please refresh and try again.';
 
-// Backup Schedules & Storage Targets
+ 
 $_LANG['vmr_backup_schedules_title']   = 'Automated Backup Schedules';
 $_LANG['vmr_backup_schedules_desc']    = 'Periodic automated backup tasks configured for your server.';
 $_LANG['vmr_schedule_name']            = 'Task Name';
@@ -169,7 +169,7 @@ $_LANG['vmr_target_capacity']          = 'Capacity / Status';
 $_LANG['vmr_target_refresh_btn']       = 'Refresh Target';
 $_LANG['vmr_select_backup_target']     = 'Select Backup Storage:';
 
-// Multi-IP & Network Management
+ 
 $_LANG['vmr_ip_management_title']      = 'IP Addresses & Network Configuration';
 $_LANG['vmr_ip_management_desc']       = 'All IP addresses and reverse DNS (PTR) records configured for your server.';
 $_LANG['vmr_ip_type']                  = 'IP Type';
@@ -180,7 +180,7 @@ $_LANG['vmr_ip_gateway']               = 'Gateway';
 $_LANG['vmr_ip_rdns_ptr']              = 'Reverse DNS (PTR)';
 $_LANG['vmr_edit_ptr_btn']             = 'Edit PTR';
 
-// Proxmox Infrastructure Details
+ 
 $_LANG['vmr_proxmox_specs_title']      = 'Proxmox Infrastructure & Node Specs';
 $_LANG['vmr_proxmox_node']             = 'Connected Proxmox Node';
 $_LANG['vmr_proxmox_storage']          = 'Storage Pool';
@@ -199,7 +199,7 @@ $_LANG['vmr_confirm_backup_delete']    = 'Permanently delete this backup?';
 $_LANG['vmr_confirm_schedule_run']     = 'Run this backup schedule now?';
 $_LANG['vmr_confirm_target_refresh']   = 'Refresh this backup storage target?';
 
-// Additional UI and Activity Strings
+ 
 $_LANG['vmr_hours']                    = 'h';
 $_LANG['vmr_minutes']                  = 'm';
 $_LANG['vmr_seconds']                  = 's';
@@ -216,14 +216,14 @@ $_LANG['vmr_status_pending']           = 'Pending';
 $_LANG['vmr_processing']               = 'Processing...';
 $_LANG['vmr_connection_error']         = 'Connection error: ';
 
-// Live Power Action Notifications (AJAX Pending)
+ 
 $_LANG['vmr_pending_start']            = 'Sending start command to server, please wait...';
 $_LANG['vmr_pending_reboot']           = 'Sending reboot command to server, please wait...';
 $_LANG['vmr_pending_shutdown']         = 'Sending shutdown command to server, please wait...';
 $_LANG['vmr_pending_stop']             = 'Sending stop command to server, please wait...';
 $_LANG['vmr_pending_general']          = 'Sending command, please wait...';
 
-// v1.1.0 Access, Port & Backup Status Strings
+ 
 $_LANG['vmr_connection_access']        = 'Connection Method & Port';
 $_LANG['vmr_custom_port']              = 'Custom Port';
 $_LANG['vmr_admin_password']           = 'Administrator Password';

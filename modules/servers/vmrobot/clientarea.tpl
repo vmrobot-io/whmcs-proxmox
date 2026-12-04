@@ -1,13 +1,10 @@
-{*
- * VMRobot WHMCS Provisioning Modülü — Müşteri Paneli Şablonu (Smarty)
- * Netiyo / Gilroy / Solar Icons Ultra Premium Tema
- *}
-
-{* Global Font ve İkon Scriptleri *}
-{* Inline SVG icons keep controls visible without third-party requests. *}
 
 
-{* 1. KURULUM / HOŞ GELDİNİZ EKRANI (DARK PREMIUM STEPPER) *}
+
+
+
+
+
 <div id="vmr-setup-screen" style="display:{if $isProvisioning}block{else}none{/if}; background:#000000; background-image: radial-gradient(#1c1c1e 1px, transparent 1px); background-size: 28px 28px; color:#ffffff; padding: 65px 25px; border-radius: 16px; font-family: 'Gilroy', 'Plus Jakarta Sans', -apple-system, sans-serif; text-align: center; box-shadow: 0 12px 48px rgba(0,0,0,0.9); margin: 15px 0;">
     <h1 style="font-size: 44px; font-weight: 400; letter-spacing: -0.5px; margin: 0 0 12px 0; color: #ffffff;">{$LANG.vmr_welcome|escape}</h1>
     <p style="font-size: 16px; color: #8a8a93; margin: 0 0 50px 0; font-weight: 300;">{$LANG.vmr_subtitle|escape}</p>
@@ -49,7 +46,7 @@
         </div>
     </div>
 
-    <!-- Kurulum Hata Mesaj Alanı -->
+    
     <div id="vmr-setup-error-box" style="display:none; max-width:520px; margin: 25px auto 0 auto; background: rgba(220,53,69,0.15); border: 1px solid #dc3545; color: #ff8080; padding: 14px 18px; border-radius: 8px; font-size: 14px; text-align: center;">
         <div id="vmr-setup-error-text"></div>
         <button type="button" onclick="vmrCleanReload();" style="margin-top:12px; background:#ff7700; color:#000; border:none; padding:7px 18px; border-radius:4px; font-weight:600; cursor:pointer; font-size:13px;">{$LANG.vmr_retry|escape}</button>
@@ -61,7 +58,7 @@
     </div>
 </div>
 
-{* 2. YÖNETİM PANELİ (ULTRA MODERN GILROY + SOLAR ICONS THEME) *}
+
 <div id="vmr-management-panel" style="display:{if $isProvisioning}none{else}block{/if};" class="ny-wrapper vmr-wrapper">
 
     {if $error}
@@ -78,13 +75,13 @@
         </div>
     {/if}
 
-    <!-- Dinamik AJAX Bildirim Alanı (Overview & Güç Yönetimi) -->
+    
     <div id="vmr-ajax-alert" class="alert-box" style="display:none; transition: all 0.3s ease;">
         <svg id="vmr-ajax-alert-icon" width="22" height="22" class="vmr-icon " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
         <div id="vmr-ajax-alert-text"></div>
     </div>
 
-    <!-- HEADER SECTION -->
+    
     <div class="ny-header">
         <div class="header-left">
             <div class="d-flex align-items-center mb-2" style="gap:12px;">
@@ -100,7 +97,7 @@
             </div>
         </div>
 
-        <!-- CONTROLS CONTAINER -->
+        
         <div class="controls-container">
             <div class="control-group-vibrant" id="vmr_live_controls">
                 {if $status neq 'running'}
@@ -119,7 +116,7 @@
         </div>
     </div>
 
-    <!-- TAB NAVIGATION -->
+    
     <div class="ny-nav">
         <a href="javascript:void(0)" class="nav-link-c active" id="vmr-nav-overview" onclick="vmrShowTab('overview', this)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="vmr-icon " width="24" height="24"><g fill="currentColor"><path d="M6.5 13C8.62132 13 9.68181 13.0002 10.3408 13.6592C10.9998 14.3182 11 15.3787 11 17.5C11 19.6213 10.9998 20.6818 10.3408 21.3408C9.68181 21.9998 8.62132 22 6.5 22C4.37868 22 3.31819 21.9998 2.65918 21.3408C2.00017 20.6818 2 19.6213 2 17.5C2 15.3787 2.00017 14.3182 2.65918 13.6592C3.31819 13.0002 4.37868 13 6.5 13Z"></path><path d="M6.63379 2C9.19304 2 11.2684 4.07458 11.2686 6.63379C11.2686 9.19316 9.19316 11.2686 6.63379 11.2686C4.07458 11.2684 2 9.19304 2 6.63379C2.00019 4.0747 4.0747 2.00019 6.63379 2Z"></path><g opacity=".5"><path d="M17.3662 12.7314C19.9256 12.7314 22.001 14.8068 22.001 17.3662C22.0008 19.9254 19.9255 22 17.3662 22C14.8071 21.9998 12.7326 19.9253 12.7324 17.3662C12.7324 14.807 14.807 12.7316 17.3662 12.7314Z"></path><path d="M17.5 2C19.6213 2 20.6818 2.00017 21.3408 2.65918C21.9998 3.31819 22 4.37868 22 6.5C22 8.62132 21.9998 9.68181 21.3408 10.3408C20.6818 10.9998 19.6213 11 17.5 11C15.3787 11 14.3182 10.9998 13.6592 10.3408C13.0002 9.68181 13 8.62132 13 6.5C13 4.37868 13.0002 3.31819 13.6592 2.65918C14.3182 2.00017 15.3787 2 17.5 2Z"></path></g></g></svg> {$LANG.vmr_tab_overview|escape}</a>
         <a href="javascript:void(0)" class="nav-link-c" id="vmr-nav-graphics" onclick="vmrShowTab('graphics', this)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="vmr-icon " width="24" height="24"><g fill="currentColor"><path d="M21 21.25C21.4142 21.25 21.75 21.5858 21.75 22C21.75 22.4142 21.4142 22.75 21 22.75H3C2.58579 22.75 2.25 22.4142 2.25 22C2.25 21.5858 2.58579 21.25 3 21.25H21Z"></path><path d="M5 9C5.94281 9 6.41414 9.00008 6.70703 9.29297C6.99992 9.58586 7 10.0572 7 11V17C7 17.9428 6.99992 18.4141 6.70703 18.707C6.41414 18.9999 5.94281 19 5 19C4.05719 19 3.58586 18.9999 3.29297 18.707C3.00008 18.4141 3 17.9428 3 17V11C3 10.0572 3.00008 9.58586 3.29297 9.29297C3.58586 9.00008 4.05719 9 5 9Z"></path><g opacity=".5"><path d="M12 5C12.9428 5 13.4141 5.00008 13.707 5.29297C13.9999 5.58586 14 6.05719 14 7V17C14 17.9428 13.9999 18.4141 13.707 18.707C13.4141 18.9999 12.9428 19 12 19C11.0572 19 10.5859 18.9999 10.293 18.707C10.0001 18.4141 10 17.9428 10 17V7C10 6.05719 10.0001 5.58586 10.293 5.29297C10.5859 5.00008 11.0572 5 12 5Z"></path><path d="M19 2C19.9428 2 20.4141 2.00008 20.707 2.29297C20.9999 2.58586 21 3.05719 21 4V17C21 17.9428 20.9999 18.4141 20.707 18.707C20.4141 18.9999 19.9428 19 19 19C18.0572 19 17.5859 18.9999 17.293 18.707C17.0001 18.4141 17 17.9428 17 17V4C17 3.05719 17.0001 2.58586 17.293 2.29297C17.5859 2.00008 18.0572 2 19 2Z"></path></g></g></svg> {$LANG.vmr_tab_graphics|escape}</a>
@@ -130,14 +127,14 @@
         <a href="javascript:void(0)" class="nav-link-c" id="vmr-nav-settings" onclick="vmrShowTab('settings', this)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="vmr-icon " width="24" height="24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"></path><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"></path></g></svg> {$LANG.vmr_tab_settings|escape}</a>
     </div>
 
-        <!-- TAB 1: GENEL BAKIŞ (OVERVIEW) -->
+        
         <div id="vmr-tab-overview" class="vmr-tab-content active">
             <div class="vmr-overview-grid">
-                <!-- Sol Kolon: Metrik Kartları & Bilgi Kartı -->
+                
                 <div class="vmr-overview-main">
-                    <!-- 4 Ring Metric Card -->
+                    
                     <div class="vmr-overview-metrics">
-                        <!-- 1. CPU -->
+                        
                         <div class="col-6 col-md-3">
                             <div class="metric-card-fixed">
                                 <div class="ring-container-sm">
@@ -148,7 +145,7 @@
                             </div>
                         </div>
 
-                        <!-- 2. RAM -->
+                        
                         <div class="col-6 col-md-3">
                             <div class="metric-card-fixed">
                                 <div class="ring-container-sm">
@@ -159,7 +156,7 @@
                             </div>
                         </div>
 
-                        <!-- 3. DISK -->
+                        
                         <div class="col-6 col-md-3">
                             <div class="metric-card-fixed">
                                 <div class="ring-container-sm">
@@ -170,7 +167,7 @@
                             </div>
                         </div>
 
-                        <!-- 4. NETWORK -->
+                        
                         <div class="col-6 col-md-3"><div class="metric-card-fixed">
                             <div class="ring-container-sm vmr-network-ring"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="vmr-icon" width="26" height="26"><g fill="currentColor"><path fill-rule="evenodd" d="M2.02783 11.25C2.41136 6.07745 6.72957 2 12.0001 2C11.1693 2 10.4295 2.36421 9.82093 2.92113C9.21541 3.47525 8.70371 4.24878 8.28983 5.16315C7.87352 6.08292 7.55013 7.15868 7.33126 8.32611C7.1558 9.26194 7.04903 10.2485 7.01344 11.25H2.02783ZM2.02783 12.75H7.01344C7.04903 13.7515 7.1558 14.7381 7.33126 15.6739C7.55013 16.8413 7.87351 17.9171 8.28983 18.8368C8.70371 19.7512 9.21541 20.5247 9.82093 21.0789C10.4295 21.6358 11.1693 22 12.0001 22C6.72957 22 2.41136 17.9226 2.02783 12.75Z" clip-rule="evenodd"></path><path d="M12.0001 2C12.831 2 13.5708 2.36421 14.1793 2.92113C14.7849 3.47525 15.2966 4.24878 15.7104 5.16315C16.1267 6.08292 16.4501 7.15868 16.669 8.32612C16.8445 9.26194 16.9512 10.2485 16.9868 11.25H21.9724C21.5889 6.07745 17.2707 2 12.0001 2Z"></path><path d="M16.669 15.6739C16.4501 16.8413 16.1267 17.9171 15.7104 18.8368C15.2966 19.7512 14.7849 20.5247 14.1793 21.0789C13.5708 21.6358 12.831 22 12.0001 22C17.2707 22 21.5889 17.9226 21.9724 12.75H16.9868C16.9512 13.7515 16.8445 14.7381 16.669 15.6739Z"></path><g opacity=".5"><path d="M12.0002 3.39551C11.7252 3.39551 11.3699 3.51252 10.9568 3.89058C10.5406 4.27142 10.124 4.86831 9.7559 5.68153C9.39025 6.48936 9.09334 7.46456 8.88902 8.55435C8.72811 9.41258 8.62829 10.3223 8.59326 11.2502H15.4071C15.3721 10.3223 15.2723 9.41258 15.1113 8.55435C14.907 7.46457 14.6101 6.48937 14.2445 5.68153C13.8764 4.86831 13.4597 4.27142 13.0436 3.89058C12.6305 3.51252 12.2752 3.39551 12.0002 3.39551Z"></path><path d="M8.88902 15.446C9.09334 16.5358 9.39025 17.511 9.7559 18.3188C10.124 19.132 10.5406 19.7289 10.9568 20.1097C11.3699 20.4878 11.7252 20.6048 12.0002 20.6048C12.2752 20.6048 12.6305 20.4878 13.0436 20.1097C13.4597 19.7289 13.8764 19.132 14.2445 18.3188C14.6101 17.511 14.907 16.5358 15.1113 15.446C15.2723 14.5877 15.3721 13.678 15.4071 12.7502H8.59326C8.62829 13.678 8.72811 14.5877 8.88902 15.446Z"></path></g></g></svg></div>
                             <div class="metric-info-fixed"><h6>{$LANG.vmr_network|escape}</h6><h3 id="vmr_net_val">—</h3></div>
@@ -178,7 +175,7 @@
                         </div></div>
                     </div>
 
-                    <!-- Sunucu Detay Bilgileri Kartı -->
+                    
                     <div class="info-card">
                         <div class="info-header">
                             <div class="d-flex align-items-center gap-2">
@@ -190,7 +187,7 @@
 
                         <div class="info-body">
                             <div class="vmr-server-details-grid">
-                                <!-- Sol Sütun -->
+                                
                                 <div class="col-md-6 border-end-custom">
                                     <div class="info-row"><span class="lbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="vmr-icon " width="24" height="24"><g fill="currentColor"><g opacity=".5"><path d="M6 13H18C19.8856 13 20.8284 13 21.4142 13.5858C22 14.1716 22 15.1144 22 17C22 18.8856 22 19.8284 21.4142 20.4142C20.8284 21 19.8856 21 18 21H6C4.11438 21 3.17157 21 2.58579 20.4142C2 19.8284 2 18.8856 2 17C2 15.1144 2 14.1716 2.58579 13.5858C3.17157 13 4.11438 13 6 13Z"></path><path d="M6 3H18C19.8856 3 20.8284 3 21.4142 3.58579C22 4.17157 22 5.11438 22 7C22 8.88562 22 9.82843 21.4142 10.4142C20.8284 11 19.8856 11 18 11H6C4.11438 11 3.17157 11 2.58579 10.4142C2 9.82843 2 8.88562 2 7C2 5.11438 2 4.17157 2.58579 3.58579C3.17157 3 4.11438 3 6 3Z"></path></g><path d="M10.25 7C10.25 6.58579 10.5858 6.25 11 6.25H18C18.4142 6.25 18.75 6.58579 18.75 7C18.75 7.41421 18.4142 7.75 18 7.75H11C10.5858 7.75 10.25 7.41421 10.25 7Z"></path><path d="M5.25 7C5.25 6.58579 5.58579 6.25 6 6.25H8C8.41421 6.25 8.75 6.58579 8.75 7C8.75 7.41421 8.41421 7.75 8 7.75H6C5.58579 7.75 5.25 7.41421 5.25 7Z"></path><path d="M10.25 17C10.25 16.5858 10.5858 16.25 11 16.25H18C18.4142 16.25 18.75 16.5858 18.75 17C18.75 17.4142 18.4142 17.75 18 17.75H11C10.5858 17.75 10.25 17.4142 10.25 17Z"></path><path d="M5.25 17C5.25 16.5858 5.58579 16.25 6 16.25H8C8.41421 16.25 8.75 16.5858 8.75 17C8.75 17.4142 8.41421 17.75 8 17.75H6C5.58579 17.75 5.25 17.4142 5.25 17Z"></path></g></svg> {$LANG.vmr_server_name|escape}</span><span class="val" id="vmr_live_info_name">{$vmName|escape}</span></div>
                                     <div class="info-row"><span class="lbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="vmr-icon " width="24" height="24"><g fill="currentColor"><circle cx="12" cy="6" r="4"></circle><path d="M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z" opacity=".5"></path></g></svg> {$LANG.vmr_username|escape}</span><span class="val" id="vmr_live_user_val">{$ciUser|default:'root'|escape}</span></div>
@@ -213,7 +210,7 @@
                                     <div class="info-row"><span class="lbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="vmr-icon " width="24" height="24"><g fill="currentColor"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" opacity=".5"></path><path fill-rule="evenodd" d="M12 7.25C12.4142 7.25 12.75 7.58579 12.75 8V11.6893L15.0303 13.9697C15.3232 14.2626 15.3232 14.7374 15.0303 15.0303C14.7374 15.3232 14.2626 15.3232 13.9697 15.0303L11.4697 12.5303C11.329 12.3897 11.25 12.1989 11.25 12V8C11.25 7.58579 11.5858 7.25 12 7.25Z" clip-rule="evenodd"></path></g></svg> {$LANG.vmr_uptime|escape}</span><span class="val" id="vmr_uptime_val" style="color:#10B981;font-weight:700;">{$LANG.vmr_calculating|escape}</span></div>
                                 </div>
 
-                                <!-- Sağ Sütun -->
+                                
                                 <div class="col-md-6 ps-md-3">
                                     <div class="info-row"><span class="lbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="vmr-icon " width="24" height="24"><g fill="currentColor"><path fill-rule="evenodd" d="M2.02783 11.25C2.41136 6.07745 6.72957 2 12.0001 2C11.1693 2 10.4295 2.36421 9.82093 2.92113C9.21541 3.47525 8.70371 4.24878 8.28983 5.16315C7.87352 6.08292 7.55013 7.15868 7.33126 8.32611C7.1558 9.26194 7.04903 10.2485 7.01344 11.25H2.02783ZM2.02783 12.75H7.01344C7.04903 13.7515 7.1558 14.7381 7.33126 15.6739C7.55013 16.8413 7.87351 17.9171 8.28983 18.8368C8.70371 19.7512 9.21541 20.5247 9.82093 21.0789C10.4295 21.6358 11.1693 22 12.0001 22C6.72957 22 2.41136 17.9226 2.02783 12.75Z" clip-rule="evenodd"></path><path d="M12.0001 2C12.831 2 13.5708 2.36421 14.1793 2.92113C14.7849 3.47525 15.2966 4.24878 15.7104 5.16315C16.1267 6.08292 16.4501 7.15868 16.669 8.32612C16.8445 9.26194 16.9512 10.2485 16.9868 11.25H21.9724C21.5889 6.07745 17.2707 2 12.0001 2Z"></path><path d="M16.669 15.6739C16.4501 16.8413 16.1267 17.9171 15.7104 18.8368C15.2966 19.7512 14.7849 20.5247 14.1793 21.0789C13.5708 21.6358 12.831 22 12.0001 22C17.2707 22 21.5889 17.9226 21.9724 12.75H16.9868C16.9512 13.7515 16.8445 14.7381 16.669 15.6739Z"></path><g opacity=".5"><path d="M12.0002 3.39551C11.7252 3.39551 11.3699 3.51252 10.9568 3.89058C10.5406 4.27142 10.124 4.86831 9.7559 5.68153C9.39025 6.48936 9.09334 7.46456 8.88902 8.55435C8.72811 9.41258 8.62829 10.3223 8.59326 11.2502H15.4071C15.3721 10.3223 15.2723 9.41258 15.1113 8.55435C14.907 7.46457 14.6101 6.48937 14.2445 5.68153C13.8764 4.86831 13.4597 4.27142 13.0436 3.89058C12.6305 3.51252 12.2752 3.39551 12.0002 3.39551Z"></path><path d="M8.88902 15.446C9.09334 16.5358 9.39025 17.511 9.7559 18.3188C10.124 19.132 10.5406 19.7289 10.9568 20.1097C11.3699 20.4878 11.7252 20.6048 12.0002 20.6048C12.2752 20.6048 12.6305 20.4878 13.0436 20.1097C13.4597 19.7289 13.8764 19.132 14.2445 18.3188C14.6101 17.511 14.907 16.5358 15.1113 15.446C15.2723 14.5877 15.3721 13.678 15.4071 12.7502H8.59326C8.62829 13.678 8.72811 14.5877 8.88902 15.446Z"></path></g></g></svg> {$LANG.vmr_ip_address|escape}</span><span class="val" id="vmr_live_info_ip">{$ip|escape}</span></div>
                                     <div class="info-row"><span class="lbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="vmr-icon " width="24" height="24"><g fill="currentColor"><g fill-rule="evenodd" clip-rule="evenodd" opacity=".5"><path d="M18.5 14C16.567 14 15 15.4584 15 17.2573C15 19.0422 16.1171 21.125 17.86 21.8698C18.2663 22.0434 18.7337 22.0434 19.14 21.8698C20.8829 21.125 22 19.0422 22 17.2573C22 15.4584 20.433 14 18.5 14Z"></path><path d="M5.5 2C3.567 2 2 3.45835 2 5.25732C2 7.04219 3.11708 9.12497 4.85997 9.86978C5.26626 10.0434 5.73374 10.0434 6.14003 9.86978C7.88292 9.12497 9 7.04219 9 5.25732C9 3.45835 7.433 2 5.5 2Z"></path></g><path d="M16.1318 4.25C18.8831 4.25 19.9295 7.84324 17.6084 9.32031L7.19727 15.9453C6.14222 16.6167 6.61765 18.25 7.86816 18.25H10.1895L9.96973 18.0303C9.6769 17.7374 9.6769 17.2626 9.96973 16.9697C10.2626 16.6768 10.7374 16.6769 11.0303 16.9697L12.5303 18.4697C12.8232 18.7626 12.8232 19.2374 12.5303 19.5303L11.0303 21.0303C10.7374 21.3231 10.2626 21.3231 9.96973 21.0303C9.6769 20.7374 9.6769 20.2626 9.96973 19.9697L10.1895 19.75H7.86816C5.11698 19.75 4.07057 16.1568 6.3916 14.6797L16.8027 8.05469C17.8578 7.38329 17.3824 5.75 16.1318 5.75H12C11.5858 5.74995 11.25 5.41418 11.25 5C11.25 4.58582 11.5858 4.25005 12 4.25H16.1318Z"></path><path d="M18.5 16.5C19.0523 16.5 19.5 16.9477 19.5 17.5C19.5 18.0523 19.0523 18.5 18.5 18.5C17.9477 18.5 17.5 18.0523 17.5 17.5C17.5 16.9477 17.9477 16.5 18.5 16.5Z"></path><path d="M5.5 4.5C6.05228 4.5 6.5 4.94772 6.5 5.5C6.5 6.05228 6.05228 6.5 5.5 6.5C4.94772 6.5 4.5 6.05228 4.5 5.5C4.5 4.94772 4.94772 4.5 5.5 4.5Z"></path></g></svg> {$LANG.vmr_gateway|escape}</span><span class="val">{$gateway|escape}</span></div>
@@ -249,7 +246,7 @@
                     </div>
                 </div>
 
-                <!-- Sağ Kolon: Hizmet & Süre Kartı -->
+                
                 <div class="vmr-overview-side">
                     <div class="service-card-pro text-center">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="vmr-icon bg-icon" width="24" height="24"><g fill="currentColor"><path d="M16.5 15C17.3284 15 18 15.6716 18 16.5C18 17.3284 17.3284 18 16.5 18C15.6716 18 15 17.3284 15 16.5C15 15.6716 15.6716 15 16.5 15Z"></path><path d="M17.04 2C17.4575 2.00005 17.7959 2.31006 17.7959 2.69238V4.15039C19.2467 4.25678 20.1997 4.5174 20.8994 5.1582C21.599 5.79899 21.8838 6.67149 22 8V9H2V8C2.11617 6.67149 2.40096 5.79899 3.10059 5.1582C3.80033 4.5174 4.75327 4.25678 6.2041 4.15039V2.69238C6.2041 2.31006 6.54248 2.00005 6.95996 2C7.37748 2 7.71582 2.31003 7.71582 2.69238V4.08887C8.3864 4.07696 9.13864 4.07715 9.98438 4.07715H14.0156C14.8614 4.07715 15.6136 4.07696 16.2842 4.08887V2.69238C16.2842 2.31003 16.6225 2 17.04 2Z"></path><path d="M22 14V12C22 11.161 21.9873 9.66527 21.9744 9H2.00586C1.99296 9.66527 2.00564 11.161 2.00564 12V14C2.00564 17.7712 2.00564 19.6569 3.17688 20.8284C4.34813 22 6.23321 22 10.0034 22H14.0023C17.7724 22 19.6575 22 20.8288 20.8284C22 19.6569 22 17.7712 22 14Z" opacity=".5"></path></g></svg>
@@ -273,7 +270,7 @@
                         </div>
                     </div>
 
-                    <!-- Hızlı Aksiyon Butonları -->
+                    
                     <div class="mb-4">
                         <div class="action-item" onclick="vmrShowTab('settings', document.getElementById('vmr-nav-settings'))">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="vmr-icon " style="color:var(--primary);" width="24" height="24"><g fill="currentColor"><path d="M2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12Z" opacity=".5"></path><path fill-rule="evenodd" d="M11.663 11.25C11.3245 9.81665 10.0368 8.75 8.5 8.75C6.70507 8.75 5.25 10.2051 5.25 12C5.25 13.7949 6.70507 15.25 8.5 15.25C10.0368 15.25 11.3245 14.1834 11.663 12.75H14.75V13.5C14.75 13.9142 15.0858 14.25 15.5 14.25C15.9142 14.25 16.25 13.9142 16.25 13.5V12.75H17C17.1381 12.75 17.25 12.8619 17.25 13V14C17.25 14.4142 17.5858 14.75 18 14.75C18.4142 14.75 18.75 14.4142 18.75 14V13C18.75 12.0335 17.9665 11.25 17 11.25H11.663ZM8.5 10.25C7.5335 10.25 6.75 11.0335 6.75 12C6.75 12.9665 7.5335 13.75 8.5 13.75C9.4665 13.75 10.25 12.9665 10.25 12C10.25 11.0335 9.4665 10.25 8.5 10.25Z" clip-rule="evenodd"></path></g></svg>
@@ -291,7 +288,7 @@
             </div>
         </div>
 
-        <!-- TAB 2: GRAFİKLER (GRAPHICS / CHARTS) -->
+        
         <div id="vmr-tab-graphics" class="vmr-tab-content" style="display:none;">
             <div class="content-area">
                 <div class="graph-toolbar">
@@ -304,7 +301,7 @@
                 </div>
 
                 <div class="charts-container">
-                    <!-- CPU Chart -->
+                    
                     <div class="chart-card">
                         <div class="chart-header">
                             <div class="chart-title"><svg style="color:var(--primary);font-size:19.2px;" class="vmr-icon " width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6h.1m0 11h.1m4-11h6m-6 11h6"/></svg> {$LANG.vmr_cpu_usage|escape}</div>
@@ -313,7 +310,7 @@
                         <div class="chart-body"><canvas id="vmrCpuChart"></canvas></div>
                     </div>
 
-                    <!-- RAM Chart -->
+                    
                     <div class="chart-card">
                         <div class="chart-header">
                             <div class="chart-title"><svg style="color:#3B82F6;font-size:19.2px;" class="vmr-icon " width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg> {$LANG.vmr_ram_usage|escape}</div>
@@ -322,7 +319,7 @@
                         <div class="chart-body"><canvas id="vmrRamChart"></canvas></div>
                     </div>
 
-                    <!-- Network Chart -->
+                    
                     <div class="chart-card">
                         <div class="chart-header">
                             <div class="chart-title"><svg style="color:#10B981;font-size:19.2px;" class="vmr-icon " width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> {$LANG.vmr_net_traffic|escape}</div>
@@ -331,7 +328,7 @@
                         <div class="chart-body"><canvas id="vmrNetChart"></canvas></div>
                     </div>
 
-                    <!-- Disk Chart -->
+                    
                     <div class="chart-card">
                         <div class="chart-header">
                             <div class="chart-title"><svg style="color:#64748B;font-size:19.2px;" class="vmr-icon " width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6h.1m0 11h.1m4-11h6m-6 11h6"/></svg> {$LANG.vmr_disk_io|escape}</div>
@@ -343,7 +340,7 @@
             </div>
         </div>
 
-        <!-- TAB 3: ANLIK GÖRÜNTÜLER (SNAPSHOTS) -->
+        
         <div id="vmr-tab-snapshots" class="vmr-tab-content" style="display:none;">
             <div class="info-card" style="padding:28px;">
                 <div id="vmr-snapshot-alert" class="alert-box success mb-3" style="display:{if $success && ($smarty.get.vmr_msg eq 'snapshot_created' || $smarty.get.vmr_msg eq 'snapshot_deleted' || $smarty.get.vmr_msg eq 'snapshot_rollbacked')}flex{else}none{/if};">
@@ -359,7 +356,7 @@
                     <button type="button" class="btn-renew-pro" style="background:var(--primary);" onclick="var el = document.getElementById('vmr-snapshot-create-box'); el.style.display = (el.style.display === 'none' ? 'block' : 'none');"><svg class="vmr-icon " width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg> {$LANG.vmr_create_snapshot_btn|escape}</button>
                 </div>
 
-                <!-- Snapshot Oluşturma Kutusu -->
+                
                 <div id="vmr-snapshot-create-box" style="display:none; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:20px; margin-bottom:24px;">
                     <h6 class="fw-bold text-dark mb-3" style="font-size:15.2px;"><svg class="vmr-icon me-1 text-primary" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg> {$LANG.vmr_create_snapshot_btn|escape}</h6>
                     <form method="post" id="vmr-snapshot-create-form" onsubmit="return vmrCreateSnapshot(event, this);">
@@ -447,7 +444,7 @@
             </div>
         </div>
 
-        <!-- TAB 4: YEDEKLER (BACKUPS) -->
+        
         <div id="vmr-tab-backups" class="vmr-tab-content" style="display:none;">
             <div class="info-card" style="padding:28px;">
                 <div id="vmr-backup-alert" class="alert-box success mb-3" style="display:{if $success && ($smarty.get.vmr_msg eq 'backup_created' || $smarty.get.vmr_msg eq 'backup_deleted' || $smarty.get.vmr_msg eq 'backup_restored' || $smarty.get.vmr_msg eq 'schedule_run' || $smarty.get.vmr_msg eq 'target_refreshed')}flex{else}none{/if};">
@@ -526,9 +523,9 @@
             </div>
         </div>
 
-        <!-- TAB 5: AĞ & REVERSE DNS (NETWORK & RDNS) -->
+        
         <div id="vmr-tab-network" class="vmr-tab-content" style="display:none;">
-            <!-- Çoklu IP ve Ağ Yapılandırması Tablosu -->
+            
             <div class="info-card mb-4" style="padding:28px;">
                 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                     <div>
@@ -616,7 +613,7 @@
                 </div>
             </div>
 
-            <!-- PTR Düzenleme Formu & Proxmox Altyapı Kartı -->
+            
             <div class="row g-4">
                 <div class="col-md-6">
                     <div class="info-card" style="padding:24px;height:100%;">
@@ -678,7 +675,7 @@
             </div>
         </div>
 
-        <!-- TAB 6: İŞLEM GEÇMİŞİ (ACTIVITY LOGS) -->
+        
         <div id="vmr-tab-activity" class="vmr-tab-content" style="display:none;">
             <div class="info-card" style="padding:28px;">
                 <div class="mb-4">
@@ -739,10 +736,10 @@
             </div>
         </div>
 
-        <!-- TAB 4: YÖNETİM & YENİDEN KUR (SETTINGS) -->
+        
         <div id="vmr-tab-settings" class="vmr-tab-content" style="display:none;">
             <div class="row g-4">
-                <!-- Root Şifre Değiştir -->
+                
                 <div class="col-md-6">
                     <div class="info-card" style="padding:24px;height:100%;">
                         <div class="d-flex align-items-center gap-2 mb-3">
@@ -762,7 +759,7 @@
                     </div>
                 </div>
 
-                <!-- İşletim Sistemi Yeniden Kur (Format) -->
+                
                 <div class="col-md-6">
                     <div class="info-card border-danger-subtle" style="padding:24px;height:100%;">
                         <div class="d-flex align-items-center gap-2 mb-3">
@@ -801,7 +798,7 @@
 
 </div>
 
-{* CSS & STYLING TOKENS (GILROY + NETIYO SPEC) *}
+
 {literal}
 <style id="vmr-wisecp-shared-design">
 :where(#vmr-management-panel,#vmr-setup-screen){
@@ -2019,10 +2016,8 @@
         if (moduleTabs.indexOf(url.hash.slice(1)) >= 0) url.hash = '';
         return url;
     }
-    // Native WHMCS also uses fragments for its enclosing tabs. Migrate old module links.
     if (moduleTabs.indexOf((window.location.hash || '').slice(1)) >= 0)
         history.replaceState(null, '', moduleTabUrl(initialTab).toString());
-    // Duration comes from provider runtime, never from the browser's wall clock.
     function createUptimeClock() {
         var seconds = null, measuredAt = 0, status = 'unknown';
         return {
@@ -2232,7 +2227,6 @@
     };
     window.vmrSendAction = function (action, message, btn) {
         if (['start','stop','shutdown','reboot'].indexOf(action) < 0 || !confirm(message || 'Continue?')) return;
-        // A command acknowledgement does not prove the final VM power state.
         mutate('power_action', {power_action: action}, btn, 'ajax', vmrLang.pending_general || 'Command accepted; waiting for server state.', vmrRefreshActivityLogsTable)
             .then(function (res) { if (res) { uptimeClock.sync('unknown', null); uptime(); setTimeout(vmrCleanReload, 3000); } });
     };

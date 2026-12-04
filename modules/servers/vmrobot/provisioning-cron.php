@@ -1,5 +1,5 @@
 <?php
-/** Optional CLI-only tracking when the host's full WHMCS cron is not enabled. */
+ 
 if (PHP_SAPI!=='cli') {http_response_code(404);exit;}
 $bootstrap=dirname(__DIR__,3).'/init.php';
 if (($argv[1]??'')==='--check') {

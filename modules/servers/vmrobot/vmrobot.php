@@ -1,15 +1,15 @@
 <?php
-/**
- * VMRobot Provisioning Module for WHMCS
- *
- * VMRobot 1.1.0 | WHMCS native provisioning contract | PHP 8.1+
- * Official VMRobot API v1 Integration (Panel 1.6.25-beta compatible)
- *
- * @package    WHMCS
- * @author     VMRobot
- * @copyright  Copyright (c) VMRobot
- * @link       https://vmrobot.io
- */
+
+
+
+
+
+
+
+
+
+
+
 
 if (!defined('WHMCS')) {
     die('This file cannot be accessed directly.');
@@ -26,14 +26,14 @@ use VMRobot\Api;
 use VMRobot\Helpers;
 use WHMCS\Database\Capsule;
 
-// =============================================================================
-// 1. MODULE METADATA
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_MetaData()
 {
     return [
-        'DisplayName'              => 'VMRobot 1.1.0',
+        'DisplayName'              => 'VMRobot 1.1.1',
         'APIVersion'               => '1.1',
         'RequiresServer'           => true,
         'DefaultNonSSLPort'        => '443',
@@ -44,9 +44,9 @@ function vmrobot_MetaData()
     ];
 }
 
-// =============================================================================
-// 2. CONFIGURATION OPTIONS
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_ConfigOptions(array $params = [])
 {
@@ -63,7 +63,7 @@ function vmrobot_ConfigOptions(array $params = [])
     if (!empty($creds['key']) && !empty($creds['url'])) {
         $api = new Api($creds['key'], $creds['url']);
 
-        // 1. Bağlantıları Çek (5 dk TTL Cache)
+         
         $connRes = $api->getConnections(true);
         if ($connRes['success'] && is_array($connRes['data'])) {
             foreach (($connRes['data']['entries'] ?? $connRes['data']) as $c) {
@@ -75,7 +75,7 @@ function vmrobot_ConfigOptions(array $params = [])
             }
         }
 
-        // 2. Şablonları Çek (5 dk TTL Cache)
+         
         $activeConnId = $params['configoption1'] ?? '';
         if (!empty($activeConnId)) {
             $tplRes = $api->getTemplates($activeConnId, true);
@@ -90,7 +90,7 @@ function vmrobot_ConfigOptions(array $params = [])
             }
         }
 
-        // 3. Havuzları Çek (5 dk TTL Cache)
+         
         $poolRes = $api->getPools(true);
         if ($poolRes['success']) {
             $poolsList = $poolRes['data']['pools'] ?? $poolRes['data']['entries'] ?? $poolRes['data'] ?? [];
@@ -104,7 +104,7 @@ function vmrobot_ConfigOptions(array $params = [])
             }
         }
 
-        // 4. Hazır Planları Çek (Panel 1.6.25+ — eski panellerde 404 sessizce yoksayılır)
+         
         $planRes = $api->getPlans(true);
         if (!empty($planRes['success']) && is_array($planRes['data'] ?? null)) {
             $plansList = $planRes['data']['plans'] ?? $planRes['data']['entries'] ?? $planRes['data']['data'] ?? $planRes['data'];
@@ -128,9 +128,9 @@ function vmrobot_ConfigOptions(array $params = [])
     $poolType = count($poolOptions) > 1       ? 'dropdown' : 'text';
     $planType = count($planOptions) > 1       ? 'dropdown' : 'text';
 
-    // Güvenlik Notu: API URL ve API Key artık Module Settings'te SAKLANMIYOR.
-    // Bunlar WHMCS Sistem Ayarları → Sunucular (tblservers) üzerinde AES-256
-    // şifreli olarak tutulur. Sunucu eklendiğinde modül otomatik algılar.
+     
+     
+     
     $config = [
         'connection_id' => [
             'FriendlyName' => 'Proxmox Bağlantısı',
@@ -189,9 +189,9 @@ function vmrobot_ConfigOptions(array $params = [])
     return $config;
 }
 
-// =============================================================================
-// 3. TEST CONNECTION
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_TestConnection(array $params)
 {
@@ -211,7 +211,7 @@ function vmrobot_TestConnection(array $params)
             ];
         }
 
-        // Eğer /auth/me yetkisi yoksa /license veya /connections ile bağlantıyı test et
+         
         $licRes = $api->getLicense();
         if ($licRes['success']) {
             return [
@@ -245,9 +245,9 @@ function vmrobot_TestConnection(array $params)
     }
 }
 
-// =============================================================================
-// 4. CREATE ACCOUNT (DUPLICATE KORUMALI PROVISIONING)
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_CreateAccount(array $params)
 {
@@ -303,7 +303,7 @@ function vmrobot_CreateAccount(array $params)
             || !preg_match('/[A-Z]/',$password) || !preg_match('/[a-z]/',$password)
             || !preg_match('/[0-9]/',$password) || !preg_match('/[!@#$%^&*_+=\-]/',$password)) $password = Helpers::generatePassword();
         if (!function_exists('encrypt')) throw new \RuntimeException('WHMCS parola şifreleme işlevi gerekli.');
-        // Store the exact VM password before dispatch; never substitute a later retry's password.
+         
         Capsule::table('tblhosting')->where('id', $serviceId)->update(['password' => encrypt($password)]);
         $userHostname = trim((string)(
             $params['domain']
@@ -343,9 +343,9 @@ function vmrobot_CreateAccount(array $params)
         $res = $api->createMachine($payload);
         $machineId = $res['data']['id'] ?? '';
         if (empty($res['success'])) {
-            // Yalnız sunucu tarafında VM/iş oluşturmadan kesin reddedilen ön kontrol hatalarında
-            // düzeltme sonrası yeniden denemeye izin verilir. Zaman aşımı, 5xx veya belirsiz yanıtlarda
-            // çift kurulumu önlemek için intent submitted/uncertain durumunda kilitli kalır.
+             
+             
+             
             $rejectedCode = Helpers::isDeterministicProvisionRejection($res);
             if ($rejectedCode !== null) {
                 Helpers::saveProvisioningIntent($serviceId, ['state' => 'rejected', 'error_code' => $rejectedCode]);
@@ -357,8 +357,8 @@ function vmrobot_CreateAccount(array $params)
             $errSuffix = $errDetail !== '' ? ": {$errDetail}" : '';
             throw new \RuntimeException("VMRobot kurulum isteği başarısız{$errSuffix} (HTTP " . (int)($res['httpCode'] ?? 0) . ").");
         }
-        // Some panel APIs acknowledge creation with HTTP 201 and {ok:true}, without a UUID.
-        // The accepted request is followed by its persisted random name; it is never replayed.
+         
+         
         Helpers::saveProvisioningIntent($serviceId,['api_accepted'=>true]);
         Helpers::saveServiceTemplate($serviceId,$templateId);
         $actualConn = trim((string)($res['data']['connection_id'] ?? $res['data']['connectionId'] ?? ''));
@@ -383,7 +383,7 @@ function vmrobot_CreateAccount(array $params)
         }
         Helpers::saveProvisioningIntent($serviceId, $acceptedPatch);
         Helpers::logServiceActivity($serviceId, $machineId, 'provision_accepted', 'Kurulum API tarafından kabul edildi; erişim hazırlığı takip ediliyor.');
-        // WHMCS requires "success" or an error. VM readiness is independently displayed.
+         
         return 'success';
     } catch (\Throwable $e) {
         Helpers::logServiceActivity($serviceId, '', 'provision_failed', 'Kurulum tamamlanamadı; yönetici kontrolü gerekli.', 'failed');
@@ -449,27 +449,27 @@ function vmrobot_TerminateAccount(array $params)
 }
 
 
-// =============================================================================
-// 6. SUSPEND ACCOUNT (STOP VM)
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_SuspendAccount(array $params)
 {
     return vmrobot_PowerAction($params, 'stop');
 }
 
-// =============================================================================
-// 7. UNSUSPEND ACCOUNT (START VM)
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_UnsuspendAccount(array $params)
 {
     return vmrobot_PowerAction($params, 'start');
 }
 
-// =============================================================================
-// 8. CHANGE PASSWORD
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_ChangePassword(array $params)
 {
@@ -511,9 +511,9 @@ function vmrobot_ChangePassword(array $params)
     }
 }
 
-// =============================================================================
-// 9. CHANGE PACKAGE (UPGRADE / DOWNGRADE SPECS)
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_ChangePackage(array $params)
 {
@@ -542,9 +542,9 @@ function vmrobot_ChangePackage(array $params)
     }
 }
 
-// =============================================================================
-// 10. ADMIN CUSTOM BUTTONS & ACTIONS
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_AdminCustomButtonArray()
 {
@@ -634,11 +634,18 @@ function vmrobot_AdminSync(array $params)
     }
 }
 
-// =============================================================================
-// 11. ADMIN SERVICES TAB FIELDS
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_AdminServicesTabFields(array $params)
+{
+    $notice = Helpers::pullBindNotice((int)($params['serviceid'] ?? 0));
+    $fields = vmrobot_AdminServicesTabFieldsBody($params);
+    return $notice === '' ? $fields : array_merge(['VMRobot Bağlama' => $notice], $fields);
+}
+
+function vmrobot_AdminServicesTabFieldsBody(array $params)
 {
     try {
         $params    = Helpers::hydrateParamsFromDb($params);
@@ -647,6 +654,8 @@ function vmrobot_AdminServicesTabFields(array $params)
         if (!$machineId) {
             return [
                 'VMRobot Durumu' => '<span style="color:#d9534f;font-weight:bold;">Makine Henüz Oluşturulmamış</span>',
+                'Var Olan VM\'i Bağla' => '<input type="text" name="vmrobot_bind_machine" class="form-control input-300" maxlength="36" placeholder="Proxmox VMID veya makine UUID" autocomplete="off">'
+                    . '<div class="text-muted" style="margin-top:4px;font-size:12px;">Panele içe aktarılmış bir VM\'i bu hizmete bağlar; yeni kurulum yapılmaz. Değeri yazıp Değişiklikleri Kaydet\'e basın. Hizmet sonlandırılırsa bağlı VM de silinir.</div>',
             ];
         }
 
@@ -657,12 +666,12 @@ function vmrobot_AdminServicesTabFields(array $params)
                 return [
                     'Makine UUID'    => htmlspecialchars((string)$machineId),
                     'VMRobot Durumu' => '<span style="color:#d9534f;font-weight:bold;">Makine panelde bulunamadı (404). Güvenlik nedeniyle mevcut hizmet eşleştirmesi otomatik silinmedi veya yeni bir kopyaya bağlanmadı; manuel doğrulama gerekir.</span>',
-                    'Modül Sürümü'   => '1.1.0',
+                    'Modül Sürümü'   => '1.1.1',
                 ];
             }
             return [
                 'VMRobot Durumu' => '<span style="color:#d9534f;">Hata: ' . htmlspecialchars((string)$res['error']) . '</span>',
-                'Modül Sürümü'   => '1.1.0',
+                'Modül Sürümü'   => '1.1.1',
             ];
         }
 
@@ -690,7 +699,7 @@ function vmrobot_AdminServicesTabFields(array $params)
             $statusHtml = htmlspecialchars(ucfirst($status));
         }
 
-        // Proxmox Cluster, Depolama & Yedekleme Eklentisi Durumu (Yönetici görünümü)
+         
         $cfg = Helpers::resolveParams($params);
         $intent = Helpers::getProvisioningIntent((int)($params['serviceid'] ?? 0));
         $effectiveConn = (!empty($m['connection_id']) && vmrobot_IsUuid($m['connection_id']))
@@ -781,7 +790,7 @@ function vmrobot_AdminServicesTabFields(array $params)
                                    htmlspecialchars((string)($m['disk_gb'] ?? '-')) . ' GB Disk',
             'Oluşturulma'       => htmlspecialchars((string)($m['created_at'] ?? '-')),
             'Son Hata'          => htmlspecialchars((string)($m['last_error'] ?? 'Yok')),
-            'Modül Sürümü'      => '1.1.0',
+            'Modül Sürümü'      => '1.1.1',
         ];
     } catch (\Throwable $e) {
         return ['Hata' => htmlspecialchars($e->getMessage())];
@@ -790,6 +799,47 @@ function vmrobot_AdminServicesTabFields(array $params)
 
 function vmrobot_AdminServicesTabFieldsSave(array $params)
 {
+    $serviceId = (int)($params['serviceid'] ?? 0);
+    $raw = trim((string)($_POST['vmrobot_bind_machine'] ?? ''));
+    $explicit = $raw !== '';
+    if (!$explicit && $serviceId > 0) $raw = Helpers::postedMachineField($serviceId);
+    if ($raw === '' || $serviceId <= 0) return 'success';
+    $locked = false;
+    try {
+        $params = Helpers::hydrateParamsFromDb($params);
+        if (Helpers::getServiceMachineId($params)) {
+            if (!$explicit) return 'success';
+            throw new \RuntimeException('Hizmet zaten bir makineye bağlı; bağlantı değiştirilmedi.');
+        }
+        $locked = Helpers::acquireProvisioningLock($serviceId);
+        if (!$locked) throw new \RuntimeException('Hizmet üzerinde başka bir işlem sürüyor; tekrar deneyin.');
+        $intent = Helpers::getProvisioningIntent($serviceId);
+        if (in_array($intent['state'] ?? '', ['submitted', 'accepted'], true)) {
+            throw new \RuntimeException('Bu hizmet için gönderilmiş bir kurulum isteği var; önce o kurulumun sonucu netleşmeli.');
+        }
+        $error = null;
+        $machine = Helpers::findMachineForBinding($params, $raw, $error);
+        if (!$machine) throw new \RuntimeException($error ?: 'Makine bulunamadı.');
+        $machineId = strtolower((string)$machine['id']);
+        $other = Helpers::serviceBoundToMachine($machineId, $serviceId);
+        if ($other > 0) throw new \RuntimeException('Bu makine zaten #' . $other . ' numaralı hizmete bağlı.');
+        Helpers::saveServiceMachineId($serviceId, $machineId);
+        Helpers::saveProvisioningIntent($serviceId, [
+            'state' => 'ready', 'machine_id' => $machineId, 'bound' => 'manual',
+            'scope' => Helpers::credentialScope($params),
+            'connection_id' => (string)($machine['connection_id'] ?? $machine['connectionId'] ?? ''),
+            'name' => null, 'name_token' => null, 'api_accepted' => null,
+        ]);
+        $ip = (string)($machine['ip_address'] ?? $machine['ipAddress'] ?? '');
+        if ($ip !== '') Helpers::saveServiceIpAddress($serviceId, $ip);
+        $vmid = (int)($machine['vmid'] ?? 0);
+        Helpers::logServiceActivity($serviceId, $machineId, 'machine.bound', 'Var olan makine yönetici tarafından hizmete bağlandı (VMID ' . $vmid . ').');
+        Helpers::pushBindNotice($serviceId, true, 'Makine bağlandı: VMID ' . $vmid . ' (' . $machineId . ').');
+    } catch (\Throwable $e) {
+        Helpers::pushBindNotice($serviceId, false, $e->getMessage());
+    } finally {
+        if ($locked) Helpers::releaseProvisioningLock($serviceId);
+    }
     return 'success';
 }
 
@@ -836,13 +886,13 @@ function vmrobot_UsageUpdate(array $params)
 }
 
 
-/**
- * WHMCS ve Smarty ortamında güvenli HTTP / JavaScript yönlendirmesi yapar.
- * Headers_sent durumunda bile sayfanın beyaz kalmasını önler.
- *
- * @param  string $url
- * @return void
- */
+
+
+
+
+
+
+
 function vmrobot_SafeRedirect($url)
 {
     while (ob_get_level() > 0) {
@@ -861,11 +911,11 @@ function vmrobot_SafeRedirect($url)
     exit;
 }
 
-// =============================================================================
-// 12. CLIENT AREA INTERFACE (CONTROLLER & SMARTY VIEW DISPATCHER)
-// =============================================================================
+ 
+ 
+ 
 
-/** Resolve the current session's client, never the service owner's injected params. */
+ 
 function vmrobot_ClientService(array $params)
 {
     if (!class_exists('WHMCS\\Database\\Capsule')) throw new \RuntimeException('Hizmet yetkisi doğrulanamadı.');
@@ -884,7 +934,7 @@ function vmrobot_ClientService(array $params)
     if (!$service || $clientId <= 0 || (int)$service->userid !== $clientId) {
         throw new \RuntimeException('Bu hizmete erişim yetkiniz yok.');
     }
-    // The module includes credentials and control-plane data; account membership alone is insufficient.
+     
     if (!function_exists('checkContactPermission')) throw new \RuntimeException('WHMCS ürün yönetimi izin doğrulayıcısı bulunamadı; erişim engellendi.');
     if (checkContactPermission('manageproducts') === false) throw new \RuntimeException('Ürün yönetimi yetkiniz yok.');
     return $service;
@@ -896,7 +946,7 @@ function vmrobot_ConsoleOrigins(array $params)
     return array_values(array_unique($origins));
 }
 
-/** Sunucu tarafı konsol doğrulaması: bölgesel kaynaklar + bağlı panelin kendi HTTPS origin'i (Panel 1.0.1+). */
+ 
 function vmrobot_ConsoleAllowedOrigins(array $params)
 {
     $origins = vmrobot_ConsoleOrigins($params);
@@ -934,7 +984,7 @@ function vmrobot_Entries(array $response, $key = 'entries')
     return array_values(array_filter($entries, 'is_array'));
 }
 
-/** Public API IP lists are provider-wide: require an explicit current-machine link. */
+ 
 function vmrobot_MachineAddresses($api, $id, &$unavailableReason = null)
 {
     $owned=[];$unavailableReason='';$lang=Helpers::getLangArray();
@@ -948,7 +998,7 @@ function vmrobot_MachineAddresses($api, $id, &$unavailableReason = null)
         $item['ip']=$item['address']??$item['ip_address']??$item['ip']??'';
         $item['ptr']=$item['hostname']??$item['ptr']??'';$item['manageable']=!empty($rdns['success']);$owned[$item['id']]=$item;
     }
-    // Older API versions expose assignment in the pool DTO. Never match by IP/name.
+     
     if(!$owned&&!$disabled){
         for($page=1;$page<=100;$page++){
             $res=$api->getIpAddresses($page,100);if(empty($res['success']))break;$entries=vmrobot_Entries($res);
@@ -963,7 +1013,7 @@ function vmrobot_MachineAddresses($api, $id, &$unavailableReason = null)
         if($page>100)throw new \RuntimeException('IP listesi tamamlanamadı.');
     }
     if(!$owned){
-        // A current-machine response proves display ownership, but cannot authorize PTR writes.
+         
         $res=$api->getMachine($id,false);$machine=$res['data']??[];
         $ip=(string)($machine['ip_address']??$machine['ipAddress']??'');
         if(!empty($res['success'])&&strcasecmp((string)($machine['id']??''),(string)$id)===0&&filter_var($ip,FILTER_VALIDATE_IP))
@@ -1095,7 +1145,7 @@ function vmrobot_ClientArea(array $params)
     $ajax = (string)($_POST['vmrobot_ajax'] ?? $_GET['vmrobot_ajax'] ?? '');
     $error = $success = null;
     try {
-        // Authorization precedes hydration and every provider request; DB failures deny access.
+         
         $service = vmrobot_ClientService($params);
         $params = Helpers::hydrateParamsFromDb($params);
         $serviceId = (int)$service->id;
@@ -1114,7 +1164,7 @@ function vmrobot_ClientArea(array $params)
             if (empty($res['success'])) $error = $res['error'] ?? 'API işlemi başarısız.';
             else $success = 'İşlem API tarafından kabul edildi.';
         }
-        // These lists use the authorized service mapping directly; avoid unrelated provider reads.
+         
         $needsMachineState = in_array($ajax, ['', 'poll_status', 'get_live_details', 'get_rdns'], true);
         $machineResponse = $id && $needsMachineState ? Helpers::getMachineDetailsWithAccessReady($params, $id) : ['success' => false, 'data' => []];
         $m = !empty($machineResponse['success']) && is_array($machineResponse['data'] ?? null) ? $machineResponse['data'] : [];
@@ -1230,7 +1280,7 @@ function vmrobot_ClientArea(array $params)
                     if ($id) {
                         $remote = $api->getMachineActivityLogs($id,1,50);
                         foreach ($remote['data']['logs'] ?? [] as $event) {
-                            // Filter again at the final customer-output boundary.
+                             
                             if ((string)($event['machine_id'] ?? '') === (string)$id) $data['logs'][] = Helpers::formatActivityLogItem($event);
                         }
                     }
@@ -1321,9 +1371,9 @@ function vmrobot_Json(array $data, $status = 200)
 }
 
 
-// =============================================================================
-// 13. POWER ACTION HELPER
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_PowerAction(array $params, $action)
 {
@@ -1351,12 +1401,12 @@ function vmrobot_PowerAction(array $params, $action)
     }
 }
 
-// =============================================================================
-// 14. SERVICE SINGLE SIGN-ON (VNC WEB KONSOL DOĞRUDAN ERİŞİM)
-// =============================================================================
+ 
+ 
+ 
 
 function vmrobot_ServiceSingleSignOn(array $params)
 {
-    // Console tickets are created only by the authenticated POST + CSRF route.
+     
     return ['success' => false, 'errorMsg' => 'Konsolu hizmet ekranındaki Web Konsol düğmesinden açın.'];
 }

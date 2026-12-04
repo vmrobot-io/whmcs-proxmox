@@ -1,14 +1,14 @@
 <?php
-/**
- * VMRobot WHMCS Event Hooks
- *
- * WHMCS ürün alanlarını ve hizmet görünümünü hazırlar. VM silme yalnız native TerminateAccount ile yapılır.
- * Ayrıca VMRobot hizmet detayları sayfasında gereksiz yan menüleri (Overview/Actions) kaldırır
- * ve VMRobot ürünleri kaydedildiğinde özel alanları otomatik doğrular.
- *
- * @package    WHMCS
- * @author     VMRobot
- */
+
+
+
+
+
+
+
+
+
+
 
 if (!defined('WHMCS')) {
     die('This file cannot be accessed directly.');
@@ -22,7 +22,7 @@ require_once __DIR__ . '/lib/Api.php';
 require_once __DIR__ . '/lib/Helpers.php';
 require_once __DIR__ . '/lib/Checkout.php';
 
-// Prepare the native field before the order template assembles its form.
+ 
 add_hook('ClientAreaPageCart', 10, static function(array $vars): array {
     if (\VMRobot\Checkout::requestValue('a')==='confproduct') {
         $index=filter_var(\VMRobot\Checkout::requestValue('i'),FILTER_VALIDATE_INT);
@@ -39,13 +39,13 @@ add_hook('ClientAreaPageCart', 10, static function(array $vars): array {
 add_hook('ClientAreaFooterOutput', 10, [\VMRobot\Checkout::class,'footer']);
 add_hook('ShoppingCartValidateProductUpdate', 10, [\VMRobot\Checkout::class,'validate']);
 
-// Status synchronization never creates VMs, changes billing status or bypasses payment.
+ 
 add_hook('AfterCronJob', 1, static function (): void {
     require_once __DIR__.'/lib/ProvisioningPoll.php';
     \VMRobot\ProvisioningPoll::run();
 });
 
-// Record deletion is not infrastructure termination. Use native TerminateAccount.
+ 
 
 add_hook('ProductEdit', 1, function ($vars) {
     $productId = (int) ($vars['pid'] ?? $vars['productid'] ?? 0);
@@ -63,9 +63,9 @@ add_hook('ProductEdit', 1, function ($vars) {
     } catch (\Throwable $t) {}
 });
 
-// =============================================================================
-// 4. VMROBOT HİZMET SAYFASINDA GEREKSİZ SİDEBARLARI (OVERVIEW/ACTIONS) KALDIR
-// =============================================================================
+ 
+ 
+ 
 
 add_hook('ClientAreaPrimarySidebar', 100, function ($primarySidebar) {
     if (is_null($primarySidebar)) {
@@ -139,4 +139,4 @@ add_hook('ClientAreaSecondarySidebar', 100, function ($secondarySidebar) {
     }
 });
 
-// Provisioning follows WHMCS native product automation, payment and approval checks.
+ 

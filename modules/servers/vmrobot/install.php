@@ -1,16 +1,16 @@
 <?php
-/**
- * VMRobot — Modül Kurulum & Tanılama Yardımcısı
- *
- * Bu script WHMCS'te VMRobot modülü için gerekli custom field alanlarını toplu olarak doğrular ve oluşturur.
- * Güvenlik için yalnızca oturum açmış WHMCS yöneticileri veya CLI üzerinden çalıştırılabilir.
- *
- * @package    WHMCS
- * @author     VMRobot
- */
 
-// 1. WHMCS init
-$whmcsRoot = dirname(__FILE__, 4); // modules/servers/vmrobot → whmcs root
+
+
+
+
+
+
+
+
+
+ 
+$whmcsRoot = dirname(__FILE__, 4);  
 if (!file_exists($whmcsRoot . '/init.php')) {
     http_response_code(500);
     die('Hata: WHMCS kök dizini init.php bulunamadı: ' . htmlspecialchars($whmcsRoot));
@@ -20,7 +20,7 @@ require_once $whmcsRoot . '/init.php';
 use WHMCS\Database\Capsule;
 use WHMCS\Session;
 
-// 2. Yetkilendirme Kontrolü (Sadece oturum açmış Admin veya CLI)
+ 
 $isCli = (php_sapi_name() === 'cli');
 $adminId = Session::get('adminid');
 
@@ -41,7 +41,7 @@ if (!$isCli) {
 
 $results = [];
 
-// 3. VMRobot kullanan tüm ürünleri bul ve custom field'ları oluştur
+ 
 $products = Capsule::table('tblproducts')
     ->where('servertype', 'vmrobot')
     ->get();

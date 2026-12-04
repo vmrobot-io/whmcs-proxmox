@@ -1,7 +1,7 @@
 <?php
-/**
- * VMRobot WHMCS Provisioning Module Language File - Turkish
- */
+
+
+
 
 $_LANG['vmr_welcome']                  = 'Hoş Geldiniz';
 $_LANG['vmr_rdns_disabled'] = 'Bu bağlantıda Reverse DNS hizmeti etkin değil.';
@@ -152,7 +152,7 @@ $_LANG['vmr_msg_schedule_run']         = 'Yedekleme zamanlayıcısı başarıyla
 $_LANG['vmr_msg_target_refreshed']     = 'Yedek depolama hedefi başarıyla yenilendi.';
 $_LANG['vmr_csrf_error']               = 'Güvenlik doğrulaması başarısız oldu (CSRF). Lütfen sayfayı yenileyip tekrar deneyin.';
 
-// Yedekleme Zamanlayıcıları & Depolama Hedefleri
+ 
 $_LANG['vmr_backup_schedules_title']   = 'Otomatik Yedekleme Zamanlayıcıları';
 $_LANG['vmr_backup_schedules_desc']    = 'Sunucunuz için tanımlanmış periyodik otomatik yedekleme görevleri.';
 $_LANG['vmr_schedule_name']            = 'Görev Adı';
@@ -169,7 +169,7 @@ $_LANG['vmr_target_capacity']          = 'Kapasite / Durum';
 $_LANG['vmr_target_refresh_btn']       = 'Hedefi Yenile';
 $_LANG['vmr_select_backup_target']     = 'Yedek Depolama Alanı Seçin:';
 
-// Çoklu IP & Ağ Yönetimi
+ 
 $_LANG['vmr_ip_management_title']      = 'IP Adresleri ve Ağ Yapılandırması';
 $_LANG['vmr_ip_management_desc']       = 'Sunucunuza tanımlı tüm IP adresleri ve ters DNS (PTR) kayıtları.';
 $_LANG['vmr_ip_type']                  = 'IP Türü';
@@ -180,7 +180,7 @@ $_LANG['vmr_ip_gateway']               = 'Ağ Geçidi (Gateway)';
 $_LANG['vmr_ip_rdns_ptr']              = 'Reverse DNS (PTR)';
 $_LANG['vmr_edit_ptr_btn']             = 'PTR Düzenle';
 
-// Proxmox Altyapı Bilgileri
+ 
 $_LANG['vmr_proxmox_specs_title']      = 'Proxmox Altyapı & Düğüm Bilgileri';
 $_LANG['vmr_proxmox_node']             = 'Bağlı Proxmox Node';
 $_LANG['vmr_proxmox_storage']          = 'Depolama Havuzu';
@@ -199,7 +199,7 @@ $_LANG['vmr_confirm_backup_delete']    = 'Bu yedek kalıcı olarak silinsin mi?'
 $_LANG['vmr_confirm_schedule_run']     = 'Bu yedekleme zamanlayıcısı şimdi çalıştırılsın mı?';
 $_LANG['vmr_confirm_target_refresh']   = 'Bu yedek depolama hedefi yenilensin mi?';
 
-// Ek UI ve Aktivite Metinleri
+ 
 $_LANG['vmr_hours']                    = 'Sa';
 $_LANG['vmr_minutes']                  = 'Dk';
 $_LANG['vmr_seconds']                  = 'Sn';
@@ -216,14 +216,14 @@ $_LANG['vmr_status_pending']           = 'İşleniyor';
 $_LANG['vmr_processing']               = 'İşleniyor...';
 $_LANG['vmr_connection_error']         = 'Bağlantı hatası: ';
 
-// Canlı Güç Bildirimleri (AJAX Pending)
+ 
 $_LANG['vmr_pending_start']            = 'Sunucu başlatma komutu iletiliyor, lütfen bekleyin...';
 $_LANG['vmr_pending_reboot']           = 'Sunucu yeniden başlatma komutu iletiliyor, lütfen bekleyin...';
 $_LANG['vmr_pending_shutdown']         = 'Sunucu güvenli kapatma komutu iletiliyor, lütfen bekleyin...';
 $_LANG['vmr_pending_stop']             = 'Sunucu durdurma komutu iletiliyor, lütfen bekleyin...';
 $_LANG['vmr_pending_general']          = 'İşlem iletiliyor, lütfen bekleyin...';
 
-// v1.1.0 Erişim, Port ve Yedekleme Durumu Metinleri
+ 
 $_LANG['vmr_connection_access']        = 'Bağlantı Yöntemi ve Port';
 $_LANG['vmr_custom_port']              = 'Özel Port';
 $_LANG['vmr_admin_password']           = 'Administrator Parolası';

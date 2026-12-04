@@ -1,10 +1,10 @@
-# VMRobot WHMCS Proxmox Automation Module (`v1.1.0`)
+﻿# VMRobot WHMCS Proxmox Automation Module (`v1.1.1`)
 
-[![VMRobot](https://img.shields.io/badge/VMRobot-WHMCS%20Module%20v1.1.0-0ea5e9?style=flat-square)](https://vmrobot.io/en/whmcs-proxmox)
+[![VMRobot](https://img.shields.io/badge/VMRobot-WHMCS%20Module%20v1.1.1-0ea5e9?style=flat-square)](https://vmrobot.io/en/whmcs-proxmox)
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-777bb4?style=flat-square)](https://vmrobot.io/en/docs/whmcs-modul-kurulumu)
 [![Proxmox VE](https://img.shields.io/badge/Proxmox%20VE-API%20v1-e57000?style=flat-square)](https://vmrobot.io)
 
-Official **WHMCS provisioning and server management module** for **VMRobot** — automate **Proxmox VE** VPS and VDS hosting directly from WHMCS orders.
+Official **WHMCS provisioning and server management module** for **VMRobot** â€” automate **Proxmox VE** VPS and VDS hosting directly from WHMCS orders.
 
 - **Product Page:** https://vmrobot.io/en/whmcs-proxmox
 - **Setup Guide (TR/EN):** https://vmrobot.io/en/docs/whmcs-modul-kurulumu
@@ -37,11 +37,11 @@ Official **WHMCS provisioning and server management module** for **VMRobot** —
 1. Copy the contents of this repository (`modules/` and `includes/`) into your **WHMCS root directory**:
    - `modules/servers/vmrobot/`
    - `includes/hooks/vmrobot_checkout.php`
-2. In **WHMCS Admin → System Settings → Servers → Add New Server**:
+2. In **WHMCS Admin â†’ System Settings â†’ Servers â†’ Add New Server**:
    - **Module:** `VMRobot`
    - **Hostname:** Your VMRobot panel HTTPS URL (e.g., `https://panel.yourdomain.com`)
    - **Access Hash:** Your VMRobot Bearer API token
-3. In **Product → Module Settings**:
+3. In **Product â†’ Module Settings**:
    - Select your VMRobot server group, Proxmox connection, default OS template, CPU, RAM (MB), and Disk (GB).
    - Choose **Automatically setup the product as soon as the first payment is received**.
 
@@ -52,21 +52,21 @@ For detailed instructions, see the [WHMCS Module Documentation](https://vmrobot.
 ## Repository Structure
 
 ```text
-├── includes/
-│   └── hooks/
-│       └── vmrobot_checkout.php       # Checkout OS/App template selector hook
-└── modules/
-    └── servers/
-        └── vmrobot/
-            ├── vmrobot.php            # Core WHMCS server module
-            ├── hooks.php              # WHMCS lifecycle & cron hooks
-            ├── install.php            # Database table setup
-            ├── clientarea.tpl         # Client area UI template
-            ├── provisioning-cron.php  # Optional read-only status poller
-            ├── manifest.json          # Module metadata
-            ├── version.json           # Version & build info
-            ├── lang/                  # English & Turkish language files
-            └── lib/                   # API client, checkout, updater & helpers
+â”œâ”€â”€ includes/
+â”‚   â””â”€â”€ hooks/
+â”‚       â””â”€â”€ vmrobot_checkout.php       # Checkout OS/App template selector hook
+â””â”€â”€ modules/
+    â””â”€â”€ servers/
+        â””â”€â”€ vmrobot/
+            â”œâ”€â”€ vmrobot.php            # Core WHMCS server module
+            â”œâ”€â”€ hooks.php              # WHMCS lifecycle & cron hooks
+            â”œâ”€â”€ install.php            # Database table setup
+            â”œâ”€â”€ clientarea.tpl         # Client area UI template
+            â”œâ”€â”€ provisioning-cron.php  # Optional read-only status poller
+            â”œâ”€â”€ manifest.json          # Module metadata
+            â”œâ”€â”€ version.json           # Version & build info
+            â”œâ”€â”€ lang/                  # English & Turkish language files
+            â””â”€â”€ lib/                   # API client, checkout, updater & helpers
 ```
 
 ---

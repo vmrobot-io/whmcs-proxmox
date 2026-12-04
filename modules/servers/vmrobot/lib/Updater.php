@@ -5,7 +5,7 @@ final class Updater
 {
     public static function getLocalVersionInfo(): array
     {
-        $manifestVersion = '1.1.0';
+        $manifestVersion = '1.1.1';
         $manifestFile = dirname(__DIR__) . '/manifest.json';
         if (is_file($manifestFile)) {
             $manifest = json_decode((string)file_get_contents($manifestFile), true);
@@ -53,7 +53,7 @@ final class Updater
                 CURLOPT_SSL_VERIFYPEER => true,
                 CURLOPT_SSL_VERIFYHOST => 2,
                 CURLOPT_FOLLOWLOCATION => false,
-                CURLOPT_USERAGENT => 'VMRobot-WHMCS-Updater/1.1.0',
+                CURLOPT_USERAGENT => 'VMRobot-WHMCS-Updater/1.1.1',
             ]);
             $response = curl_exec($ch);
             $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -80,7 +80,7 @@ final class Updater
             $remoteTimestamp = (int)strtotime(str_replace('.', '-', (string)$remoteDate));
         }
 
-        // Fallback: check filetime via HTTP HEAD
+         
         if ($remoteTimestamp <= 0 && function_exists('curl_init')) {
             $ch = curl_init($downloadUrl);
             curl_setopt_array($ch, [
@@ -132,14 +132,14 @@ final class Updater
             if ($cmp < 0) return false;
         }
 
-        // Same semantic version: compare verified package SHA-256 first if recorded locally.
+         
         $localSha = strtolower(trim((string)($local['package_sha256'] ?? '')));
         $remoteSha = strtolower(trim((string)($remote['sha256'] ?? '')));
         if ($localSha !== '' && $remoteSha !== '' && preg_match('/^[a-f0-9]{64}$/D', $remoteSha)) {
             return !hash_equals($localSha, $remoteSha);
         }
 
-        // Ignore small manifest-vs-ZIP build timestamp skew (<= 300s) for identical versions.
+         
         $localTs = (int)($local['timestamp'] ?? 0);
         $remoteTs = (int)($remote['timestamp'] ?? 0);
         return $remoteTs > 0 && $remoteTs > ($localTs + 300);
@@ -173,7 +173,7 @@ final class Updater
                 CURLOPT_FOLLOWLOCATION => false,
                 CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
                 CURLOPT_MAXFILESIZE => 8 * 1024 * 1024,
-                CURLOPT_USERAGENT => 'VMRobot-WHMCS-Updater/1.1.0',
+                CURLOPT_USERAGENT => 'VMRobot-WHMCS-Updater/1.1.1',
             ]);
             $success = curl_exec($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -257,7 +257,7 @@ final class Updater
                     $pkgVersion = trim((string)($pkgManifest['version'] ?? ''));
                 }
             }
-            $newVersion = $pkgVersion !== '' ? $pkgVersion : (trim((string)($check['remote_version'] ?? '')) ?: '1.1.0');
+            $newVersion = $pkgVersion !== '' ? $pkgVersion : (trim((string)($check['remote_version'] ?? '')) ?: '1.1.1');
             $newDate = $check['remote_date'] ?: ($pkgBuildDate ?: date('d.m.Y'));
             $newTimestamp = max((int)$check['remote_timestamp'], $pkgTimestamp, time());
             $versionPayload = [

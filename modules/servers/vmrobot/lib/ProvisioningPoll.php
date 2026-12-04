@@ -2,7 +2,7 @@
 namespace VMRobot;
 use WHMCS\Database\Capsule;
 
-/** Provider GET reconciliation only: no create, power, billing or termination calls. */
+ 
 final class ProvisioningPoll
 {
     public static function run(): array
@@ -63,12 +63,12 @@ final class ProvisioningPoll
                     $stats['ready']++;
                     \VMRobot\Helpers::logServiceActivity($id,$machineId,'provision_ready','API erişim hazırlığını doğruladı.');
                 } else {
-                    // Move to the back of the next bounded cron batch, without inventing readiness.
+                     
                     \VMRobot\Helpers::saveProvisioningIntent($id,['state'=>'accepted']);
                 }
             } catch (\Throwable $ignored) {
                 $stats['errors']++;
-                // Keep durable state. Neither retry POST nor reactivate suspended/cancelled services.
+                 
                 try { Capsule::table('mod_vmrobot_provisioning')->where('service_id',$id)->update(['updated_at'=>date('Y-m-d H:i:s')]); } catch (\Throwable $ignoredWrite) {}
             } finally {
                 if ($locked) \VMRobot\Helpers::releaseProvisioningLock($id);

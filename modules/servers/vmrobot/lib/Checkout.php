@@ -45,10 +45,10 @@ final class Checkout
     {
         $cfg=Helpers::resolveParams($params);return \VMRobotCheckout\Catalog::rows(Helpers::makeApi($params)->getTemplates($cfg['connection_id'],false),$cfg['connection_id']);
     }
-    /**
-     * Ürünün temel kaynaklarını WHMCS Configurable Options ile uyumlu şekilde çözer.
-     * Müşterinin yükseltebileceği kaynak boyutları checkout'ta yanlışlıkla gizlenmez veya engellenmez.
-     */
+    
+
+
+
     private static function effectiveResources(int $pid, array $cfg, array $submittedConfigOptions = [], bool $forRender = false): array
     {
         $res = [
@@ -138,7 +138,7 @@ final class Checkout
         return ['Seçtiğiniz kurulum şablonu bu ürünün bağlantısında bulunamadı veya kullanıma hazır değil.'];
     }
 
-    /** Friendly cart text only; the UUID stored in the native cart remains untouched. */
+     
     public static function cartVariables(array $vars): array
     {
         if (!is_array($vars['products'] ?? null)) return [];
@@ -161,7 +161,7 @@ final class Checkout
                     if ($label!=='' && !str_ends_with((string)($product['productinfo']['name']??''),$suffix)) $product['productinfo']['name'].=$suffix;
                     break;
                 }
-            } catch (\Throwable $e) { /* A display failure must not alter the order. */ }
+            } catch (\Throwable $e) {   }
         }
         unset($product);
         return ['products'=>$products];

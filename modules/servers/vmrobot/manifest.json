@@ -1,6 +1,6 @@
 {
   "name": "VMRobot WHMCS",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "VMRobot panel API üzerinden Proxmox sunucu otomasyonu, güvenli hizmet yönetimi ve hizmete özel olay kayıtları.",
   "php_min": "8.1",
   "api": "VMRobot panel /api/v1 Bearer",

@@ -2,32 +2,32 @@
 
 namespace VMRobot;
 
-/**
- * VMRobot API Client
- *
- * Tüm HTTP isteklerini yönetir. cURL tabanlı, exception fırlatmaz;
- * ['success' => bool, 'data' => ..., 'error' => string, 'httpCode' => int] döner.
- */
+
+
+
+
+
+
 class Api
 {
-    /** @var string */
+     
     private $apiKey;
 
-    /** @var string */
+     
     private $baseUrl = '';
 
-    /** @var int saniye cinsinden bağlantı zaman aşımı */
+     
     private $timeout = 15;
 
-    /** @var array Runtime cache */
+     
     private $runtimeCache = [];
 
     private $configurationError = '';
 
-    /**
-     * @param string $apiKey  Bearer token
-     * @param string $baseUrl Örn: https://customer.vmrobot.io
-     */
+    
+
+
+
     public function __construct($apiKey, $baseUrl = 'https://customer.vmrobot.io')
     {
         $key = trim((string)$apiKey, " \t\n\r\0\x0B\"'");
@@ -52,9 +52,9 @@ class Api
         $this->baseUrl = rtrim($url, '/') . '/api/v1';
     }
 
-    // -------------------------------------------------------------------------
-    // Temel HTTP & Önbellekleme Yöntemleri
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function get($path, array $params = [])
     {
@@ -65,12 +65,12 @@ class Api
         return $this->request('GET', $url);
     }
 
-    /**
-     * TTL süresi boyunca GET yanıtını önbellekte tutar.
-     */
+    
+
+
     public function getCached($path, array $params = [], $ttl = 300)
     {
-        // Service data may contain passwords and must always be fetched fresh.
+         
         if (preg_match('#^/(?:machines|rdns|activity-logs)(?:/|$)#', $path)) return $this->get($path, $params);
         $cacheKey = md5($this->apiKey . '|' . $this->baseUrl . '|' . $path . '|' . serialize($params));
         $now = time();
@@ -108,9 +108,9 @@ class Api
         return $this->request('DELETE', $this->baseUrl . $path, $data);
     }
 
-    // -------------------------------------------------------------------------
-    // Kimlik Doğrulama & Kullanıcı Bilgisi
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function me()
     {
@@ -122,9 +122,9 @@ class Api
         return $this->get('/auth/me');
     }
 
-    // -------------------------------------------------------------------------
-    // Kaynaklar & Lisans
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function ping()
     {
@@ -141,12 +141,12 @@ class Api
         return $this->getCached('/overview', [], 120);
     }
 
-    /**
-     * Birden fazla GET isteğini asenkron / eşzamanlı (cURL Multi) çalıştırır.
-     *
-     * @param  array $requests ['key1' => '/connections', 'key2' => '/connections/xyz/templates']
-     * @return array           ['key1' => ['success' => ...], 'key2' => ['success' => ...]]
-     */
+    
+
+
+
+
+
     public function multiGet(array $requests)
     {
         if (empty($requests)) {
@@ -219,9 +219,9 @@ class Api
         return $results;
     }
 
-    // -------------------------------------------------------------------------
-    // Bağlantılar
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function getConnections($useCache = true)
     {
@@ -243,9 +243,9 @@ class Api
         return $this->getCached('/connections/' . rawurlencode($connectionId) . '/bridges', [], 300);
     }
 
-    // -------------------------------------------------------------------------
-    // Şablonlar
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function getTemplates($connectionId = null, $useCache = true)
     {
@@ -272,9 +272,9 @@ class Api
         return $useCache ? $this->getCached('/plans', [], 300) : $this->get('/plans');
     }
 
-    // -------------------------------------------------------------------------
-    // Sanal Sunucular (Machines)
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function getMachines($page = 1, $perPage = 100, $useCache = false)
     {
@@ -288,22 +288,22 @@ class Api
         return $useCache ? $this->getCached($path, [], 5) : $this->get($path);
     }
 
-    /**
-     * Sunucu oluşturur.
-     *
-     * @param array $data
-     */
+    
+
+
+
+
     public function createMachine(array $data)
     {
         return $this->post('/machines', $data);
     }
 
-    /**
-     * Sunucu güç aksiyonu
-     *
-     * @param string $machineId UUID
-     * @param string $action    start|stop|shutdown|reboot
-     */
+    
+
+
+
+
+
     public function powerAction($machineId, $action)
     {
         $allowed = ['start', 'stop', 'shutdown', 'reboot'];
@@ -313,35 +313,35 @@ class Api
         return $this->post('/machines/' . rawurlencode($machineId) . '/power/' . $action);
     }
 
-    /**
-     * Kaynak güncelleme (CPU / RAM / Disk)
-     *
-     * @param string $machineId UUID
-     * @param array  $data      {cores, memory_mb, disk_gb}
-     */
+    
+
+
+
+
+
     public function updateResources($machineId, array $data)
     {
         return $this->put('/machines/' . rawurlencode($machineId) . '/resources', $data);
     }
 
-    /**
-     * Sunucu şifresi değiştirme
-     *
-     * @param string $machineId UUID
-     * @param string $password  8-64 karakter
-     */
+    
+
+
+
+
+
     public function changePassword($machineId, $password)
     {
         return $this->put('/machines/' . rawurlencode($machineId) . '/password', ['password' => $password]);
     }
 
-    /**
-     * Sunucuyu yeniden kur (OS Reinstall)
-     *
-     * @param string      $machineId  UUID
-     * @param string|null $templateId UUID veya null
-     * @param string|null $password   8-64 karakter veya null
-     */
+    
+
+
+
+
+
+
     public function reinstall($machineId, $templateId = null, $password = null)
     {
         $data = ['confirm' => true];
@@ -354,23 +354,23 @@ class Api
         return $this->post('/machines/' . rawurlencode($machineId) . '/reinstall', $data);
     }
 
-    /**
-     * Sunucuyu kalıcı olarak sil
-     *
-     * @param string $machineId UUID
-     */
+    
+
+
+
+
     public function deleteMachine($machineId)
     {
         return $this->delete('/machines/' . rawurlencode($machineId));
     }
 
-    /**
-     * VNC / Web Konsol URL oturumu ve güvenlik bileti oluşturur
-     *
-     * @param string      $machineId UUID
-     * @param string|null $clientIp  Kullanıcının IP adresi (güvenlik doğrulaması için)
-     * @return array      ['success' => bool, 'data' => ['url' => string, 'expires_in' => int], 'error' => string]
-     */
+    
+
+
+
+
+
+
     public function openConsole($machineId, $clientIp = null)
     {
         $payload = [];
@@ -384,20 +384,20 @@ class Api
         return $res;
     }
 
-    /**
-     * Sanal sunucu canlı metrik ve 24 saatlik telemetri verilerini çeker
-     *
-     * @param string $machineId UUID
-     * @return array ['success' => bool, 'data' => ['runtime' => array, 'points' => array], 'error' => string]
-     */
+    
+
+
+
+
+
     public function getMetrics($machineId)
     {
         return $this->get('/machines/' . rawurlencode($machineId) . '/metrics');
     }
 
-    // -------------------------------------------------------------------------
-    // IP Havuzu & Adres Yönetimi
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function getIpAddresses($page = 1, $perPage = 50)
     {
@@ -414,9 +414,9 @@ class Api
         return $this->delete('/ip-addresses/' . rawurlencode($addressId));
     }
 
-    // -------------------------------------------------------------------------
-    // Snapshotlar (Anlık Görüntüler)
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function getSnapshots($machineId, $useCache = false)
     {
@@ -441,9 +441,9 @@ class Api
         return $this->delete('/machines/' . rawurlencode($machineId) . '/snapshots/' . rawurlencode($snapshotName));
     }
 
-    // -------------------------------------------------------------------------
-    // Yedekleme & Backups
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function getMachineBackups($machineId, $useCache = true)
     {
@@ -493,9 +493,9 @@ class Api
         return $this->get('/backup/records', ['page' => (int)$page, 'per_page' => (int)$perPage]);
     }
 
-    // -------------------------------------------------------------------------
-    // Reverse DNS (rDNS / PTR)
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function getRdns($useCache = false)
     {
@@ -509,9 +509,9 @@ class Api
         ]);
     }
 
-    // -------------------------------------------------------------------------
-    // İşlem Geçmişi (Activity Logs)
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function getActivityLogs($page = 1, $perPage = 30, $machineId = null)
     {
@@ -537,9 +537,9 @@ class Api
         return $res;
     }
 
-    // -------------------------------------------------------------------------
-    // Sistem & Yönetim (KSM, Modüller, Branding)
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     public function getConnectionKsm($connectionId)
     {
@@ -578,9 +578,9 @@ class Api
         return $this->put('/branding', $data);
     }
 
-    // -------------------------------------------------------------------------
-    // İç HTTP İstemcisi & Hata Yönetimi
-    // -------------------------------------------------------------------------
+     
+     
+     
 
     private function failure($message, $httpCode = 0, $errorCode = '')
     {
@@ -618,14 +618,14 @@ class Api
         return $wire;
     }
 
-    /**
-     * Temel cURL isteği ve logModuleCall entegrasyonu
-     *
-     * @param  string     $method GET|POST|PUT|DELETE
-     * @param  string     $url
-     * @param  array|null $body
-     * @return array      ['success' => bool, 'data' => mixed, 'error' => string, 'httpCode' => int]
-     */
+    
+
+
+
+
+
+
+
     private function request($method, $url, ?array $body = null)
     {
         if ($this->configurationError !== '') return $this->failure($this->configurationError);
@@ -644,7 +644,7 @@ class Api
         if (!in_array($method, ['GET', 'POST', 'PUT', 'DELETE'], true)) return $this->failure('Invalid API request method.', 400);
         $jsonPayload = ($body !== null) ? json_encode($body) : null;
         if ($body !== null && $jsonPayload === false) return $this->failure('API request could not be encoded as JSON.', 400);
-        // Even a timeout can occur after a mutation was applied remotely. Never replay it.
+         
         if ($method !== 'GET') $this->runtimeCache = [];
         $savedTimeout = $this->timeout;
         if (preg_match('#/machines/[^/]+/backups(?:/|$)#', (string)parse_url($url, PHP_URL_PATH))) $this->timeout = 55;
@@ -654,20 +654,20 @@ class Api
         return $this->processResponse($wire['raw'], $wire['code'], $wire['error'], $method, $url, $body);
     }
 
-    /**
-     * cURL yanıtını ayrıştırır, loglar ve standardize eder.
-     */
+    
+
+
     private function processResponse($rawResponse, $httpCode, $curlError, $method, $url, $body = null)
     {
         $decoded = json_decode((string)$rawResponse, true);
         $validJson = json_last_error() === JSON_ERROR_NONE && is_array($decoded);
-        // WHMCS Module Logging: never store credentials, console tickets, or raw provider responses.
+         
         if (function_exists('logModuleCall')) {
             try {
                 logModuleCall('vmrobot', $method . ' ' . parse_url($url, PHP_URL_PATH),
                     ['method' => $method], ['http_code' => (int)$httpCode, 'transport_ok' => empty($curlError), 'valid_json' => $validJson],
                     ['http_code' => (int)$httpCode], []);
-            } catch (\Throwable $e) { /* A logger failure must never cause a mutation to be replayed. */ }
+            } catch (\Throwable $e) {   }
         }
 
         if ($rawResponse === false) {
@@ -745,13 +745,13 @@ class Api
         ];
     }
 
-    /**
-     * Loglama için hassas verileri (parola, API key, token vb.) güvenli şekilde maskeler.
-     *
-     * @param  mixed $data
-     * @param  array &$collectedSecrets
-     * @return mixed
-     */
+    
+
+
+
+
+
+
     private function maskSensitiveData($data, array &$collectedSecrets = [])
     {
         if (!is_array($data)) {
